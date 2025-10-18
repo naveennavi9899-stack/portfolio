@@ -110,7 +110,7 @@ export default function Portfolio() {
               <div className="mb-8 relative">
                 <div className="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 p-1 animate-pulse">
                   <div className="w-full h-full rounded-full bg-slate-900 flex items-center justify-center text-4xl font-bold">
-                    SP
+                    NK
                   </div>
                 </div>
               </div>
