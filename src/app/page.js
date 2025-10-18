@@ -1,103 +1,99 @@
-import Image from "next/image";
+'use client';
+
+import { useEffect, useState } from 'react';
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const [showContent, setShowContent] = useState(false);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  useEffect(() => {
+    setShowContent(true);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white font-sans">
+      {/* Navbar */}
+      <nav className="fixed top-0 left-0 w-full bg-white/90 dark:bg-black/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 z-50">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center animate-slide-in-top">
+          <h1 className="text-xl font-bold">MyPortfolio</h1>
+          <ul className="flex gap-6 text-sm font-medium">
+            <li><a href="#about" className="hover:text-blue-500 transition-colors duration-300">About</a></li>
+            <li><a href="#projects" className="hover:text-blue-500 transition-colors duration-300">Projects</a></li>
+            <li><a href="#contact" className="hover:text-blue-500 transition-colors duration-300">Contact</a></li>
+          </ul>
         </div>
+      </nav>
+
+      {/* Content */}
+      <main className={`pt-24 px-6 sm:px-10 max-w-4xl mx-auto transition-opacity duration-1000 ${showContent ? 'opacity-100' : 'opacity-0'}`}>
+        {/* Hero */}
+        <section className="text-center sm:text-left mb-20">
+          <h2 className="text-4xl sm:text-5xl font-bold mb-4">Hi, I'm Naveen Kumar</h2>
+          <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-300">
+            A full-stack developer passionate about building elegant and scalable web apps.
+          </p>
+        </section>
+
+        {/* About */}
+        <section id="about" className="mb-20">
+          <h3 className="text-2xl font-semibold mb-4">About Me</h3>
+          <p className="text-gray-700 dark:text-gray-300">
+            I specialize in building modern web applications using React, Next.js, and Tailwind CSS.
+            I enjoy solving complex problems and creating delightful user experiences.
+          </p>
+        </section>
+
+        {/* Projects */}
+        <section id="projects" className="mb-20">
+          <h3 className="text-2xl font-semibold mb-4">Projects</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="p-4 border rounded-lg hover:shadow-lg transition duration-300">
+              <h4 className="font-semibold mb-2">Project One</h4>
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                A portfolio website built using Next.js and Tailwind CSS.
+              </p>
+            </div>
+            <div className="p-4 border rounded-lg hover:shadow-lg transition duration-300">
+              <h4 className="font-semibold mb-2">Project Two</h4>
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                A REST API built with Node.js and MongoDB for a blogging platform.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section id="contact" className="mb-20">
+          <h3 className="text-2xl font-semibold mb-4">Contact</h3>
+          <p className="text-gray-700 dark:text-gray-300 mb-2">
+            Email: jane.doe@example.com
+          </p>
+          <p className="text-gray-700 dark:text-gray-300">
+            LinkedIn: <a href="https://linkedin.com" target="_blank" className="text-blue-500 hover:underline">jane-doe</a>
+          </p>
+        </section>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+
+      {/* Footer */}
+      <footer className="text-center py-6 border-t border-gray-200 dark:border-gray-800">
+        <p className="text-sm text-gray-500 dark:text-gray-400">© 2025 Naveen Kumar. All rights reserved.</p>
       </footer>
+
+      {/* Custom Animation Styles */}
+      <style jsx global>{`
+        @keyframes slide-in-top {
+          0% {
+            transform: translateY(-100%);
+            opacity: 0;
+          }
+          100% {
+            transform: translateY(0);
+            opacity: 1;
+          }
+        }
+        .animate-slide-in-top {
+          animation: slide-in-top 0.5s ease-out forwards;
+        }
+      `}</style>
     </div>
   );
 }
